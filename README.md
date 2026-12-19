@@ -39,13 +39,13 @@ Then ask your agent something like "add Mailfully to this app" or "move our emai
 
 ## Mailfully tools in Claude Code
 
-The Claude Code plugin also connects Claude to Mailfully's MCP server. It lets Claude send an email, look up the emails you sent and check your domains from the chat. The tools read your key from `MAILFULLY_API_KEY`. Set it in the shell you start Claude Code from:
+The Claude Code plugin also connects Claude to Mailfully's MCP server. It lets Claude send an email, look up the emails you sent and check your domains from the chat. Claude Code asks for your API key when you enable the plugin and keeps it in secure storage. To add or change it later, run:
 
-```bash
-export MAILFULLY_API_KEY=<your test key>
+```
+/plugin configure add-mailfully@mailfully
 ```
 
-Start with a test key. Test mail reaches no real inbox. With a live key, `send_email` sends real mail. Claude Code asks before each tool call unless you have allowed that tool. Without the variable, Claude still lists the tools. Each call then reports a missing key.
+Start with a test key. Test mail reaches no real inbox. With a live key, `send_email` sends real mail. Claude Code asks before each tool call unless you have allowed that tool. Without a key, Claude still lists the tools. Each call then reports a missing key.
 
 ## What it will and won't do
 

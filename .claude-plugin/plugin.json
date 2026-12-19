@@ -1,6 +1,6 @@
 {
   "name": "add-mailfully",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Add Mailfully",
   "description": "Adds transactional email to your app with Mailfully, or moves it from Resend, SendGrid, Postmark or Nodemailer/SMTP. Works in Node.js, Python, Ruby, Go and PHP, with Django and Rails adapters, and proves a send in test mode before any DNS work. Free for 3,000 emails a month; paid plans from $12 a month for 20,000.",
   "author": {
@@ -14,6 +14,14 @@
   "privacyPolicyUrl": "https://mailfully.com/privacy",
   "termsOfServiceUrl": "https://mailfully.com/terms",
   "icon": "./.claude-plugin/icon.png",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Mailfully API key",
+      "description": "The key the Mailfully tools send with each request. Start with a test key (mf_test_...): test mail reaches no real inbox. A live key sends real mail.",
+      "sensitive": true
+    }
+  },
   "repository": "https://github.com/Mailfully/skills",
   "license": "MIT",
   "keywords": [
