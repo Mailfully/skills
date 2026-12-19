@@ -3,6 +3,7 @@
   "description": "Agent skills from Mailfully, the transactional email API. Free for 3,000 emails a month; paid plans from $12 a month for 20,000.",
   "owner": {
     "name": "Mailfully",
+    "email": "contact@mailfully.com",
     "url": "https://mailfully.com"
   },
   "plugins": [

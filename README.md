@@ -37,6 +37,16 @@ clawhub install @mailfully/add-mailfully
 
 Then ask your agent something like "add Mailfully to this app" or "move our email from SendGrid to Mailfully".
 
+## Mailfully tools in Claude Code
+
+The Claude Code plugin also connects Claude to Mailfully's MCP server. It lets Claude send an email, look up the emails you sent and check your domains from the chat. The tools read your key from `MAILFULLY_API_KEY`. Set it in the shell you start Claude Code from:
+
+```bash
+export MAILFULLY_API_KEY=<your test key>
+```
+
+Start with a test key. Test mail reaches no real inbox. With a live key, `send_email` sends real mail. Claude Code asks before each tool call unless you have allowed that tool. Without the variable, Claude still lists the tools. Each call then reports a missing key.
+
 ## What it will and won't do
 
 - It never asks you to paste your API key into the chat, and the agent never opens your env file. You create a test key in the Mailfully dashboard and paste it into that file yourself.

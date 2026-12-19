@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mailfully": {
+      "type": "http",
+      "url": "https://api.mailfully.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MAILFULLY_API_KEY:-}"
+      }
+    }
+  }
+}

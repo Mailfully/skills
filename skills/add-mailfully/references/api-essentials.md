@@ -345,30 +345,30 @@ load_mailfully_key()
 ## Checking a send
 
 With the CLI (Node 24 or later on the machine running it, after the user has run
-`npx -y mailfully@1.4.1 login` and pasted the key into its hidden prompt):
+`npx -y mailfully@1.4.2 login` and pasted the key into its hidden prompt):
 
 ```bash
-npx -y mailfully@1.4.1 emails get <id> --json
-npx -y mailfully@1.4.1 emails events <id> --json
+npx -y mailfully@1.4.2 emails get <id> --json
+npx -y mailfully@1.4.2 emails events <id> --json
 ```
 
 ### Logging the CLI in
 
-The user runs `npx -y mailfully@1.4.1 login` in their own terminal window, where it reads the key
+The user runs `npx -y mailfully@1.4.2 login` in their own terminal window, where it reads the key
 through a hidden prompt. On macOS they can instead copy the key and then type this at the agent
 session's prompt, where `!` runs it in the session's shell. The CLI reads one line from the pipe,
 and `echo` adds the line ending a copied key lacks (without it the CLI reads nothing):
 
 ```bash
 # The user types this right after copying the key. Never run it yourself.
-! { pbpaste; echo; } | npx -y mailfully@1.4.1 login
+! { pbpaste; echo; } | npx -y mailfully@1.4.2 login
 ```
 
 With the user present on Node 24 or later, the browser form needs no key to be copied at all:
 
 ```bash
-npx -y mailfully@1.4.1 login --web --no-wait --write-env <envfile> --json
-npx -y mailfully@1.4.1 login --web --wait --timeout 90
+npx -y mailfully@1.4.2 login --web --no-wait --write-env <envfile> --json
+npx -y mailfully@1.4.2 login --web --wait --timeout 90
 ```
 
 The first prints a link and a code for the user to open and approve; the second waits and exits 3

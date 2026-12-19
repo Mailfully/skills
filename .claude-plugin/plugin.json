@@ -1,13 +1,30 @@
 {
   "name": "add-mailfully",
+  "version": "1.1.0",
   "displayName": "Add Mailfully",
   "description": "Adds transactional email to your app with Mailfully, or moves it from Resend, SendGrid, Postmark or Nodemailer/SMTP. Works in Node.js, Python, Ruby, Go and PHP, with Django and Rails adapters, and proves a send in test mode before any DNS work. Free for 3,000 emails a month; paid plans from $12 a month for 20,000.",
   "author": {
     "name": "Mailfully",
+    "email": "contact@mailfully.com",
     "url": "https://mailfully.com"
   },
   "homepage": "https://mailfully.com",
+  "documentationUrl": "https://mailfully.com/docs",
+  "supportUrl": "https://mailfully.com/contact",
+  "privacyPolicyUrl": "https://mailfully.com/privacy",
+  "termsOfServiceUrl": "https://mailfully.com/terms",
+  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/Mailfully/skills",
   "license": "MIT",
-  "keywords": ["email", "transactional-email", "email-api", "resend", "sendgrid", "postmark", "nodemailer", "smtp"]
+  "keywords": [
+    "email",
+    "transactional-email",
+    "email-api",
+    "resend",
+    "sendgrid",
+    "postmark",
+    "nodemailer",
+    "smtp",
+    "mcp"
+  ]
 }
