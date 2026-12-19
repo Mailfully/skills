@@ -55,6 +55,7 @@ Start with a test key. Test mail reaches no real inbox. With a live key, `send_e
 - An existing DNS record is never overwritten, and no name gets a second SPF record.
 - Marketing and bulk sends stay with your current provider. This version covers transactional email only.
 - Nothing is committed unless you agree.
+- Outside Mailfully, it contacts only your DNS host. It looks up public DNS records through Cloudflare's resolver (`cloudflare-dns.com`). If your DNS is on Cloudflare or Route 53 and you say yes, it adds the records through that provider's API with your own credentials.
 
 ## You will need
 
