@@ -14,26 +14,9 @@ A migration ships behind an `EMAIL_PROVIDER` switch that defaults to your curren
 
 ## Install
 
-Claude Code users can install it as a plugin; everyone else can use `npx skills add`.
-
-With [skills.sh](https://skills.sh), which installs it for Cursor, Codex and most other coding agents:
-
-```bash
-npx skills add Mailfully/skills
-```
-
-As a Claude Code plugin:
-
-```text
-/plugin marketplace add Mailfully/skills
-/plugin install add-mailfully@mailfully
-```
-
-From [ClawHub](https://clawhub.ai):
-
-```bash
-clawhub install @mailfully/add-mailfully
-```
+- **Claude Code:** the `add-mailfully` plugin, in the `Mailfully/skills` marketplace. The [setup guide](https://mailfully.com/docs/sdks/mcp) has the steps.
+- **Cursor, Codex and most other coding agents:** `Mailfully/skills` on [skills.sh](https://skills.sh).
+- **ClawHub:** [`@mailfully/add-mailfully`](https://clawhub.ai/mailfully/skills/add-mailfully).
 
 Then ask your agent something like "add Mailfully to this app" or "move our email from SendGrid to Mailfully".
 
@@ -51,11 +34,11 @@ Start with a test key. Test mail reaches no real inbox. With a live key, `send_e
 
 - It never asks you to paste your API key into the chat, and the agent never opens your env file. You create a test key in the Mailfully dashboard and paste it into that file yourself.
 - If your env file is missing from `.gitignore`, it adds it there before any key goes in.
-- DNS records are printed by default, along with the commands that would add them. The skill writes a record only after you say yes.
-- An existing DNS record is never overwritten, and no name gets a second SPF record.
+- It never changes your DNS. It prints the records for you to add, or points you to one-click setup in the Mailfully dashboard.
+- It never asks you to overwrite an existing DNS record, and no name gets a second SPF record.
 - Marketing and bulk sends stay with your current provider. This version covers transactional email only.
 - Nothing is committed unless you agree.
-- Outside Mailfully, it contacts only your DNS host. It looks up public DNS records through Cloudflare's resolver (`cloudflare-dns.com`). If your DNS is on Cloudflare or Route 53 and you say yes, it adds the records through that provider's API with your own credentials.
+- Outside Mailfully, it reaches only npm (for the Mailfully SDK and CLI) and public DNS, through `dig`.
 
 ## You will need
 

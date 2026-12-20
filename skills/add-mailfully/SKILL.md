@@ -282,8 +282,8 @@ Read `references/webhooks.md`.
 Live mail needs a verified domain for every From domain from phase 1: add each one, or have the user
 pick one sender domain (a subdomain such as `mail.example.com` is its own domain). Then, for each:
 
-1. Check the MAIL FROM name BEFORE adding the domain, with the `dig` lookups (or their DNS-over-HTTPS
-   form, and the wildcard probe) in `references/dns-providers.md`: if `send.<domain>` already has a CNAME, an MX or a `v=spf1` TXT,
+1. Check the MAIL FROM name BEFORE adding the domain, with the `dig` lookups (and the
+   wildcard probe) in `references/dns-providers.md`: if `send.<domain>` already has a CNAME, an MX or a `v=spf1` TXT,
    pick a free label (such as `mail`). The label can be set only when the domain is added. Never modify an existing `send.` record.
 2. Add the domain. With Node 24 or later on this machine and the CLI logged in (phase 2), adding
    `--mail-from-prefix <label>` if step 1 picked one:
@@ -297,11 +297,11 @@ pick one sender domain (a subdomain such as `mail.example.com` is its own domain
    the record table here (records are not secret) so you can still run the conflict check. If the CLI is not
    logged in (an unattended run), or `domains add` fails on auth, use this dashboard path;
    never pass the key on the command line. A domain already added with a taken label: follow the delete-and-re-add steps in `references/dns-providers.md`.
-3. Follow `references/dns-providers.md` to find the DNS provider, run the conflict check, and
-   present the records and the exact provider commands. Two of its rules, restated:
-   - DNS writes: print by default; write only in an interactive session, after the user says yes naming that zone.
+3. Follow `references/dns-providers.md` to find where the DNS is hosted, run the conflict check, and
+   print the record table for the user to add. Two of its rules, restated:
+   - Never write DNS yourself: print the records, or point the user to one-click setup on the domain's dashboard page.
    - Never overwrite, delete or edit an existing record; never add a second `v=spf1` TXT on a name.
-4. Poll verification as that file describes, in short rounds, and report each round. Without the
+4. Check verification as that file describes, and report each check. Without the
    CLI, the domain's page in the dashboard does the polling while it is open.
 5. Once the domain is `verified`: set the `from` address on that domain in the Mailfully branch of
    the switch only, never into code the old provider still uses, and ask the user to create a live key (dashboard switched to live, API keys) and set it as
@@ -366,4 +366,4 @@ Then:
 - `references/migrate-sendgrid.md`: from SendGrid, and `sendEach` for any per-recipient send.
 - `references/migrate-postmark.md`: from Postmark (message streams, tracking flags, templates).
 - `references/migrate-nodemailer.md`: from Nodemailer, `smtplib` or any framework's SMTP settings.
-- `references/dns-providers.md`: phase 6. Provider detection, conflict check, commands, verification.
+- `references/dns-providers.md`: phase 6. Where the DNS is hosted, conflict check, the record table, verification.
