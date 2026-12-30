@@ -332,8 +332,8 @@ decide the domain's switch from what the app did on Postmark:
 - **It tracked only opens, or only links:** the one switch covers both, so ask the user which way to
   set it.
 
-Set it with the domain's Tracking switch in the dashboard. A key the user pasted from the dashboard
-(not one from the browser sign-in, which is refused here) can use the CLI instead; the domain id is
+Set it with the domain's Tracking switch in the dashboard. Once the user has stored their
+dashboard key with `login`, the CLI can do it instead; the domain id is
 the `dom_…` value from `domains list`:
 
 ```bash
@@ -354,7 +354,7 @@ into `html` and `text` instead.
 
 For a flat template, copy its HTML and text out of Postmark and create it on the dashboard's Templates
 page (or with `mailfully.templates.create({ name, html, text })` in a one-off script run with a key
-made in the dashboard; a key from the browser sign-in cannot change templates). Then:
+made in the dashboard). Then:
 
 - `{{{var}}}` (raw output) becomes `{{var}}`. Mailfully HTML-escapes every value in the HTML body, so
   a value that must carry markup belongs in app-rendered `html` instead.
